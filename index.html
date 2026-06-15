@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CortesQuente — TikTok Callback</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#0f0f0f;color:#eee;margin:0;
+       display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+  .card{background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:32px;max-width:520px;width:100%;text-align:center}
+  h1{font-size:1.3rem;margin:0 0 6px}
+  .sub{color:#999;font-size:.85rem;margin-bottom:22px}
+  .code{background:#0d0d0d;border:1px solid #ff4d4f;border-radius:8px;padding:14px;
+        font-family:monospace;font-size:.9rem;word-break:break-all;color:#ff7a7a;margin-bottom:14px}
+  button{background:#ff4d4f;color:#fff;border:none;border-radius:8px;padding:12px 22px;
+         font-size:.95rem;font-weight:600;cursor:pointer}
+  button:hover{background:#e63c3e}
+  .ok{color:#4ade80;font-size:.85rem;margin-top:12px;min-height:1.2em}
+  .err{color:#999;font-size:.85rem}
+  .steps{text-align:left;color:#aaa;font-size:.82rem;margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔥 CortesQuente — TikTok</h1>
+    <div class="sub" id="sub">Lendo autorização…</div>
+    <div id="result"></div>
+    <div class="ok" id="copied"></div>
+    <div class="steps">
+      <b>Próximo passo:</b><br>
+      1. Copie o código acima<br>
+      2. Volte ao painel (aba Publicação)<br>
+      3. Cole no campo <b>"2. Cole aqui o código"</b><br>
+      4. Clique <b>🔑 Trocar código por token</b>
+    </div>
+  </div>
+<script>
+  const p = new URLSearchParams(window.location.search);
+  const code = p.get('code');
+  const err  = p.get('error');
+  const sub = document.getElementById('sub');
+  const res = document.getElementById('result');
+  if (err) {
+    sub.textContent = 'Autorização negada';
+    res.innerHTML = '<div class="err">' + err + ' — ' + (p.get('error_description')||'') + '</div>';
+  } else if (code) {
+    sub.textContent = 'Autorizado! Copie o código:';
+    res.innerHTML = '<div class="code" id="c">' + code + '</div>' +
+                    '<button onclick="cp()">📋 Copiar código</button>';
+    window.cp = function(){
+      navigator.clipboard.writeText(code).then(()=>{
+        document.getElementById('copied').textContent = '✅ Copiado! Cole no painel.';
+      });
+    };
+  } else {
+    sub.textContent = 'Nenhum código na URL.';
+    res.innerHTML = '<div class="err">Abra esta página pelo botão Conectar do painel.</div>';
+  }
+</script>
+</body>
+</html>
