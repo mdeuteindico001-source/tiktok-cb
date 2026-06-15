@@ -1,60 +1,110 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CortesQuente — TikTok Callback</title>
+<title>CortesQuente — Short-form video tool</title>
 <style>
-  body{font-family:system-ui,sans-serif;background:#0f0f0f;color:#eee;margin:0;
-       display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
-  .card{background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:32px;max-width:520px;width:100%;text-align:center}
-  h1{font-size:1.3rem;margin:0 0 6px}
-  .sub{color:#999;font-size:.85rem;margin-bottom:22px}
-  .code{background:#0d0d0d;border:1px solid #ff4d4f;border-radius:8px;padding:14px;
-        font-family:monospace;font-size:.9rem;word-break:break-all;color:#ff7a7a;margin-bottom:14px}
-  button{background:#ff4d4f;color:#fff;border:none;border-radius:8px;padding:12px 22px;
-         font-size:.95rem;font-weight:600;cursor:pointer}
-  button:hover{background:#e63c3e}
+  :root{--bg:#0f0f0f;--card:#1a1a1a;--border:#333;--accent:#ff4d4f;--text:#eee;--muted:#999}
+  *{box-sizing:border-box}
+  body{font-family:system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:48px 22px}
+  header{text-align:center;margin-bottom:42px}
+  h1{font-size:2rem;margin:0 0 8px}
+  .tag{color:var(--accent)}
+  .sub{color:var(--muted);font-size:1.05rem}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px;margin-bottom:20px}
+  h2{font-size:1.15rem;margin:0 0 12px}
+  ul{margin:0;padding-left:20px}li{margin-bottom:7px}
+  .steps li{margin-bottom:12px}
+  a{color:var(--accent)}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:36px;border-top:1px solid var(--border);padding-top:20px}
+  /* callback */
+  #cb{display:none;text-align:center}
+  .code{background:#0d0d0d;border:1px solid var(--accent);border-radius:8px;padding:14px;font-family:monospace;font-size:.9rem;word-break:break-all;color:#ff7a7a;margin:14px 0}
+  button{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:12px 22px;font-size:.95rem;font-weight:600;cursor:pointer}
   .ok{color:#4ade80;font-size:.85rem;margin-top:12px;min-height:1.2em}
-  .err{color:#999;font-size:.85rem}
-  .steps{text-align:left;color:#aaa;font-size:.82rem;margin-top:22px;line-height:1.6}
 </style>
 </head>
 <body>
-  <div class="card">
-    <h1>🔥 CortesQuente — TikTok</h1>
-    <div class="sub" id="sub">Lendo autorização…</div>
-    <div id="result"></div>
-    <div class="ok" id="copied"></div>
-    <div class="steps">
-      <b>Próximo passo:</b><br>
-      1. Copie o código acima<br>
-      2. Volte ao painel (aba Publicação)<br>
-      3. Cole no campo <b>"2. Cole aqui o código"</b><br>
-      4. Clique <b>🔑 Trocar código por token</b>
+<div class="wrap">
+
+  <!-- ===== Bloco de callback OAuth (só aparece com ?code=) ===== -->
+  <div id="cb" class="card">
+    <h2 id="cb-title">Authorizing…</h2>
+    <div id="cb-result"></div>
+    <div class="ok" id="cb-copied"></div>
+    <div style="text-align:left;color:var(--muted);font-size:.85rem;margin-top:18px;line-height:1.6">
+      <b>Next step:</b><br>
+      1. Copy the code above<br>
+      2. Go back to the CortesQuente app (Publicação tab)<br>
+      3. Paste it in field <b>"2."</b> and click <b>Trocar código por token</b>
     </div>
   </div>
+
+  <!-- ===== Landing / Web URL ===== -->
+  <div id="landing">
+    <header>
+      <h1>🔥 <span class="tag">CortesQuente</span></h1>
+      <div class="sub">A personal desktop tool to repurpose long videos into short clips and publish them to your own TikTok account.</div>
+    </header>
+
+    <div class="card">
+      <h2>What it does</h2>
+      <p>CortesQuente helps a single content creator turn long-form videos (such as podcasts and live streams) into vertical short clips with captions, and publish those clips to <b>their own</b> TikTok account using TikTok's official Content Posting API.</p>
+    </div>
+
+    <div class="card">
+      <h2>Key features</h2>
+      <ul>
+        <li>Automatic detection of the best moments and cutting into 2–5 minute shorts</li>
+        <li>Vertical (9:16), blurred-background (16:9) and split (1:1) layouts</li>
+        <li>Automatic captions (speech-to-text) burned into the video</li>
+        <li>Publishing dashboard with pending / published / error status</li>
+        <li>Direct publishing to the creator's own TikTok account via the official API</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>How publishing works</h2>
+      <ol class="steps">
+        <li>The creator connects their own TikTok account using TikTok Login (OAuth 2.0).</li>
+        <li>Before each post, the app queries the creator's info and shows the available privacy options, nickname and avatar.</li>
+        <li>The creator selects the privacy level and explicitly confirms before anything is sent.</li>
+        <li>The selected clip is uploaded to the creator's account through the Content Posting API.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <footer>
+      CortesQuente — personal creator tool · Contact: <a href="mailto:md.euteindico.001@gmail.com">md.euteindico.001@gmail.com</a>
+    </footer>
+  </div>
+</div>
+
 <script>
   const p = new URLSearchParams(window.location.search);
-  const code = p.get('code');
-  const err  = p.get('error');
-  const sub = document.getElementById('sub');
-  const res = document.getElementById('result');
-  if (err) {
-    sub.textContent = 'Autorização negada';
-    res.innerHTML = '<div class="err">' + err + ' — ' + (p.get('error_description')||'') + '</div>';
-  } else if (code) {
-    sub.textContent = 'Autorizado! Copie o código:';
-    res.innerHTML = '<div class="code" id="c">' + code + '</div>' +
-                    '<button onclick="cp()">📋 Copiar código</button>';
-    window.cp = function(){
-      navigator.clipboard.writeText(code).then(()=>{
-        document.getElementById('copied').textContent = '✅ Copiado! Cole no painel.';
-      });
-    };
-  } else {
-    sub.textContent = 'Nenhum código na URL.';
-    res.innerHTML = '<div class="err">Abra esta página pelo botão Conectar do painel.</div>';
+  const code = p.get('code'), err = p.get('error');
+  if (code || err) {
+    document.getElementById('landing').style.display = 'none';
+    const cb = document.getElementById('cb'); cb.style.display = 'block';
+    const title = document.getElementById('cb-title'), res = document.getElementById('cb-result');
+    if (err) {
+      title.textContent = 'Authorization denied';
+      res.innerHTML = '<div style="color:var(--muted)">' + err + ' — ' + (p.get('error_description')||'') + '</div>';
+    } else {
+      title.textContent = 'Authorized! Copy the code:';
+      res.innerHTML = '<div class="code" id="c">' + code + '</div><button onclick="cp()">📋 Copy code</button>';
+      window.cp = () => navigator.clipboard.writeText(code).then(() =>
+        document.getElementById('cb-copied').textContent = '✅ Copied! Paste it in the app.');
+    }
   }
 </script>
 </body>
